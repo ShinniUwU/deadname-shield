@@ -16,7 +16,9 @@ export default defineConfig({
       // ID is static and can't be changed once published
       gecko: {
         id: 'deadname-shield@shinniuwu.github.io',
-        strict_min_version: '58.0',
+        // data_collection_permissions needs Firefox 140+; AMO requires it for new add-ons
+        strict_min_version: '140.0',
+        data_collection_permissions: { required: ['none'] },
       },
     },
     icons: {
