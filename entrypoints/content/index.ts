@@ -6,11 +6,13 @@ import type { Names, UserSettings, Message } from '@/utils/types'
 import {
   blockContent,
   unblockContent,
+  armUnblockFallback,
+  UNBLOCK_FALLBACK_READY_MS,
   waitUntilDOMReady,
   createReplacementsMap,
   setStyle,
 } from './utils'
-import { debugLog, haveNamesChanged, registerKeyboardShortcut } from '@/utils'
+import { debugLog, errorLog, haveNamesChanged, registerKeyboardShortcut } from '@/utils'
 import { SiteFiltering, type ParsingStatusInput } from '@/services/siteFiltering'
 
 let currentObserver: DOMObserver | null = null
@@ -56,7 +58,22 @@ async function publishParsingStatus(
   })
 }
 
-async function configureAndRunProcessor({
+// Runs are queued so two of them (e.g. initial load and a tab-visibility recheck)
+// never process the same page at the same time, which could replace a name twice.
+let runQueue: Promise<void> = Promise.resolve()
+
+function configureAndRunProcessor(args: {
+  config: UserSettings
+  statusMode?: 'direct' | 'candidate'
+}): Promise<void> {
+  const run = runQueue.then(() => runProcessor(args))
+  runQueue = run.catch((error: unknown) => {
+    errorLog('processing run failed', error)
+  })
+  return runQueue
+}
+
+async function runProcessor({
   config,
   statusMode = 'candidate',
 }: {
@@ -155,20 +172,28 @@ async function configureAndRunProcessor({
       blockContent()
     }
 
-    await waitUntilDOMReady()
-    await debugLog('Initial document processing starting')
+    try {
+      await waitUntilDOMReady()
+      if (config.blockContentBeforeDone) armUnblockFallback(UNBLOCK_FALLBACK_READY_MS)
+      await debugLog('Initial document processing starting')
 
-    // Await the full processing of the document body.
-    await textProcessor.processDocument({
-      root: document.body,
-      replacements,
-      asyncProcessing: !config.blockContentBeforeDone,
-    })
-    await debugLog('Initial document processing complete')
-
-    if (config.blockContentBeforeDone) {
-      await debugLog('unblocking content')
-      unblockContent()
+      // Await the full processing of the document body.
+      await textProcessor.processDocument({
+        root: document.body,
+        replacements,
+        asyncProcessing: !config.blockContentBeforeDone,
+      })
+      await debugLog('Initial document processing complete')
+    }
+    catch (error) {
+      errorLog('initial document processing failed', error)
+    }
+    finally {
+      // Always unblock, even if processing failed, so the page never stays blank
+      if (config.blockContentBeforeDone) {
+        unblockContent()
+        void debugLog('unblocked content')
+      }
     }
 
     // Set up the observer for handling subsequent mutations (which do not block content).

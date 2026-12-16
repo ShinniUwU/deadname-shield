@@ -1,5 +1,5 @@
 import { createReplacementPattern } from '@/services/textProcessor'
-import { debugLog, kebabToCamel } from '@/utils'
+import { debugLog, errorLog, kebabToCamel } from '@/utils'
 import type { Names, ReplacementsMap, NameEntry, UserSettings } from '@/utils/types'
 
 export async function waitUntilDOMReady() {
@@ -12,30 +12,59 @@ export async function waitUntilDOMReady() {
   }
 }
 
+const BLOCKER_ID = 'deadname-remover-blocker'
+const NOT_READY_CLASS = 'deadname-remover-not-ready'
+
+// Safety net so a hung or failed run can never leave the page hidden. Processing
+// itself is synchronous, so these timers can only fire while a run is stuck
+// awaiting something, not in the middle of replacing names.
+export const UNBLOCK_FALLBACK_LOADING_MS = 10_000
+export const UNBLOCK_FALLBACK_READY_MS = 2_000
+let unblockTimer: ReturnType<typeof setTimeout> | null = null
+
+export function armUnblockFallback(ms: number) {
+  if (unblockTimer) clearTimeout(unblockTimer)
+  unblockTimer = setTimeout(() => {
+    unblockTimer = null
+    if (!document.getElementById(BLOCKER_ID)) return
+    errorLog(`page still blocked after ${String(ms)}ms, unblocking so it does not stay blank`)
+    unblockContent()
+  }, ms)
+}
+
 export function blockContent() {
-  if (document.getElementById('deadname-remover-blocker')) return
+  if (document.getElementById(BLOCKER_ID)) return
 
   // Despite what TypeScript thinks, sometimes these aren't available which causes
   // the extension to err out at this step and not replace names.
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  document.documentElement?.classList.add('deadname-remover-not-ready')
+  document.documentElement?.classList.add(NOT_READY_CLASS)
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  document.body?.classList.add('deadname-remover-not-ready')
+  document.body?.classList.add(NOT_READY_CLASS)
 
   const style = document.createElement('style')
-  style.id = 'deadname-remover-blocker'
+  style.id = BLOCKER_ID
   style.textContent = `
-    html.deadname-remover-not-ready, body.deadname-remover-not-ready {
+    html.${NOT_READY_CLASS}, body.${NOT_READY_CLASS} {
       visibility: hidden !important;
     }
   `
-  document.head.appendChild(style)
+  // <head> may not exist yet at document_start
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  ;(document.head ?? document.documentElement).appendChild(style)
+  armUnblockFallback(UNBLOCK_FALLBACK_LOADING_MS)
 }
 
 export function unblockContent() {
-  document.documentElement.classList.remove('deadname-remover-not-ready')
-  document.body.classList.remove('deadname-remover-not-ready')
-  document.getElementById('deadname-remover-blocker')?.remove()
+  if (unblockTimer) {
+    clearTimeout(unblockTimer)
+    unblockTimer = null
+  }
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  document.documentElement?.classList.remove(NOT_READY_CLASS)
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  document.body?.classList.remove(NOT_READY_CLASS)
+  document.getElementById(BLOCKER_ID)?.remove()
 }
 
 export function createReplacementsMap(names: Names): ReplacementsMap {
