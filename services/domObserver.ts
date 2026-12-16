@@ -17,8 +17,35 @@ export class DOMObserver {
   private titleObserver: MutationObserver | null = null
   private textProcessor: TextProcessor
 
+  private shadowRoots: ShadowRoot[] = []
+  private shadowObservers: MutationObserver[] = []
+  private handleMutations: MutationCallback | null = null
+
   constructor(textProcessor: TextProcessor) {
     this.textProcessor = textProcessor
+    // Shadow roots found during the initial pass (before setup) are queued and
+    // observed once setup runs; later ones are observed right away.
+    textProcessor.onShadowRoot = (root) => {
+      this.shadowRoots.push(root)
+      this.observeShadowRoot(root)
+    }
+  }
+
+  private observeShadowRoot(root: ShadowRoot): void {
+    if (!this.handleMutations) return
+    const observer = new MutationObserver(this.handleMutations)
+    observer.observe(root, OBSERVE_OPTIONS)
+    this.shadowObservers.push(observer)
+  }
+
+  /** Text inside shadow roots isn't part of textContent, so hosts always need a pass */
+  private containsShadowHost(root: HTMLElement): boolean {
+    if (root.shadowRoot) return true
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT)
+    while (walker.nextNode()) {
+      if ((walker.currentNode as HTMLElement).shadowRoot) return true
+    }
+    return false
   }
 
   private matchesQuickCheck(text: string, quickCheck: RegExp): boolean {
@@ -88,7 +115,7 @@ export class DOMObserver {
     const pendingRoots = new Set<HTMLElement>()
     let scheduled = false
 
-    this.observer = new MutationObserver((mutations) => {
+    const handleMutations = (mutations: MutationRecord[]) => {
       for (const mutation of mutations) {
         if (mutation.type === 'childList') {
           mutation.addedNodes.forEach((node) => {
@@ -130,7 +157,7 @@ export class DOMObserver {
           observerForThisFlush.disconnect()
           try {
             for (const root of deduped) {
-              if (!quickCheck || this.hasAnyMatch(root, quickCheck)) {
+              if (!quickCheck || this.hasAnyMatch(root, quickCheck) || this.containsShadowHost(root)) {
                 void this.textProcessor.processSubtree(root, replacements, false)
               }
             }
@@ -140,9 +167,14 @@ export class DOMObserver {
           }
         })
       }
-    })
+    }
 
+    this.handleMutations = handleMutations
+    this.observer = new MutationObserver(handleMutations)
     this.observer.observe(document.body, OBSERVE_OPTIONS)
+    this.shadowRoots.forEach((root) => {
+      this.observeShadowRoot(root)
+    })
 
     // Watch for title changes after load (Gmail, Outlook and other apps update it)
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
@@ -165,5 +197,10 @@ export class DOMObserver {
       this.titleObserver.disconnect()
       this.titleObserver = null
     }
+    this.shadowObservers.forEach((observer) => {
+      observer.disconnect()
+    })
+    this.shadowObservers = []
+    this.handleMutations = null
   }
 }

@@ -116,6 +116,9 @@ export class TextProcessor {
   }
 
   private processedNodes = new WeakSet<Node>()
+  private seenShadowRoots = new WeakSet<ShadowRoot>()
+  /** Called the first time an open shadow root is found, so it can be observed */
+  onShadowRoot: ((root: ShadowRoot) => void) | null = null
   private metrics = {
     nodesProcessed: 0,
     replacementsMade: 0,
@@ -161,6 +164,7 @@ export class TextProcessor {
     // TreeWalker.nextNode() doesn't yield the root — handle it explicitly
     if (!this.shouldProcessElement(root)) return asyncProcessing ? Promise.resolve() : undefined
     this.processElementNode(root, replacements)
+    if (root.shadowRoot) this.processShadowRoot(root.shadowRoot, replacements)
     const skipTextUntil: { current: HTMLElement | null } = {
       current: this.isFormOrEditable(root) ? root : null,
     }
@@ -230,7 +234,24 @@ export class TextProcessor {
     }
   }
 
-  private createTreeWalker(root: HTMLElement): TreeWalker {
+  /**
+   * Open shadow roots aren't reached by a TreeWalker on the light DOM, so widgets
+   * (dropdowns, account menus, web components) keep their text there (#483).
+   */
+  processShadowRoot(shadow: ShadowRoot, replacements: ReplacementsMap): void {
+    if (!this.seenShadowRoots.has(shadow)) {
+      this.seenShadowRoots.add(shadow)
+      this.onShadowRoot?.(shadow)
+    }
+    const walker = this.createTreeWalker(shadow)
+    const skipTextUntil: { current: HTMLElement | null } = { current: null }
+    let node: Node | null
+    while ((node = walker.nextNode())) {
+      this.processWalkerNode(node, walker, replacements, skipTextUntil)
+    }
+  }
+
+  private createTreeWalker(root: Node): TreeWalker {
     return document.createTreeWalker(
       root,
       NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
@@ -279,6 +300,7 @@ export class TextProcessor {
     if (node.nodeType === Node.ELEMENT_NODE) {
       const el = node as HTMLElement
       this.processElementNode(node, replacements)
+      if (el.shadowRoot) this.processShadowRoot(el.shadowRoot, replacements)
       if (!skipTextUntil.current && this.isFormOrEditable(el)) {
         skipTextUntil.current = el
       }
