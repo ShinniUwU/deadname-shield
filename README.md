@@ -2,7 +2,18 @@
 
 Deadname Shield is a browser extension that replaces deadnames with chosen names (primarily for transgender and non-binary people). By installing it, you can avoid the discomfort of seeing your or a friend/family member's deadname while browsing the web.
 
-Deadname Shield is a maintained fork of [Deadname Remover](https://github.com/arimgibson/Deadname-Remover) by Ari Gibson, focused on fixing long-standing bugs (like pages sometimes staying blank) and shipping fixes faster. All credit for the original extension goes to Ari, WillHayCode and the Deadname Remover contributors.
+Deadname Shield is a maintained fork of [Deadname Remover](https://github.com/arimgibson/Deadname-Remover) by Ari Gibson. All credit for the original extension goes to Ari, WillHayCode and the Deadname Remover contributors. This fork focuses on fixing long-standing bugs and shipping fixes faster.
+
+## What's fixed compared to Deadname Remover
+
+- **Pages no longer go blank.** With "Block Page Until Replacements Finished" on, a page could stay hidden (black or white) until you refreshed it a few times. The page is now always shown again, even if something goes wrong.
+- **No more frozen tabs when your chosen name contains your deadname** (for example Marie → Jean-Marie). It used to replace the name over and over.
+- **Hyphenated names are left alone.** With Marie → Jean, "Jean-Marie" no longer turns into "Jean-Jean".
+- **Page titles that change after load get replaced too**, like Gmail's "Inbox (25) - name@gmail.com" or Outlook tabs.
+- **Names inside dropdowns, account menus and web components** (open shadow DOM) are now replaced.
+- **No more weird spacing around replaced names** on sites that style the `<mark>` tag.
+
+## Features
 
 - **Replaces deadnames**: Add infinite deadname and chosen name pairs to process and replace on most (if not all) websites
 - **Privacy-first**: All data processing locally on device. No data collection or browsing history stored. Settings remain local by default, with optional browser sync. See [Privacy Policy](./PRIVACY_POLICY.md) for more details
@@ -19,16 +30,30 @@ Deadname Shield supports Chromium-based browsers (Chrome, Edge, Brave, Arc, Oper
 
 ### Chromium-based browsers
 
-1. Download the latest `*-chrome.zip` from the [Releases page](https://github.com/ShinniUwU/deadname-shield/releases) and unzip it
-2. Open `chrome://extensions` and turn on "Developer mode"
+1. Download `deadname-shield-<version>-chrome.zip` from the [latest release](https://github.com/ShinniUwU/deadname-shield/releases/latest) and unzip it
+2. Open `chrome://extensions` and turn on "Developer mode" (top right)
 3. Click "Load unpacked" and pick the unzipped folder
 4. Click the extension icon, then "Open Full Settings" to add name pairs
 
-If you also have Deadname Remover installed, disable it so both don't run on the same pages.
+If you also have Deadname Remover installed, turn it off so both don't run on the same pages. Settings don't carry over, so you'll need to add your names again.
 
 ### Firefox
 
-See [docs/TESTING_BETA_VERSIONS_SIDELOADING.md](./docs/TESTING_BETA_VERSIONS_SIDELOADING.md) for loading it as a temporary add-on until it's listed on Firefox Add-ons.
+1. Download `deadname-shield-<version>-firefox.zip` from the [latest release](https://github.com/ShinniUwU/deadname-shield/releases/latest)
+2. Open `about:debugging#/runtime/this-firefox`
+3. Click "Load Temporary Add-on..." and pick the zip
+
+Firefox removes temporary add-ons when it restarts. A permanent install needs the add-on to be signed by Mozilla, which is planned.
+
+### Build it yourself
+
+```bash
+git clone https://github.com/ShinniUwU/deadname-shield.git
+cd deadname-shield
+bun install
+bun run build           # Chromium, output in .output/chrome-mv3
+bun run build:firefox   # Firefox, output in .output/firefox-mv2
+```
 
 ## Development & Contributing
 

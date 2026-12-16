@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.4.0 (Deadname Shield)
+
+First release of Deadname Shield, a fork of Deadname Remover v2.3.1.
+
+- Fixed pages sometimes staying blank with "Block Page Until Replacements Finished" on; the page is now always unblocked, with a fallback timer if a run hangs
+- Fixed processing runs overlapping (e.g. initial load and a tab-visibility recheck)
+- Fixed an endless replacement loop that froze the tab when the chosen name contains the deadname (e.g. Marie -> Jean-Marie)
+- Hyphen-joined names no longer match part of a name (Marie no longer matches inside Jean-Marie)
+- Page titles that change after load are now replaced (Gmail, Outlook)
+- Names inside open shadow roots (dropdowns, account menus, web components) are now replaced
+- Replaced names use a custom element instead of `<mark>` so site styles don't change their spacing
+- Rebranded as Deadname Shield with its own extension IDs
+- Internal: added happy-dom so DOM code can be unit tested
+
 ## v2.3.1
 
 - Fixed names not being replaced on sites that update text in place (e.g. Oracle Fusion/ADF); the mutation observer now also watches `characterData` changes
