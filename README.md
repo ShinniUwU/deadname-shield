@@ -8,6 +8,7 @@ Deadname Shield is a maintained fork of [Deadname Remover](https://github.com/ar
 
 - **Pages no longer go blank.** With "Block Page Until Replacements Finished" on, a page could stay hidden (black or white) until you refreshed it a few times. The page is now always shown again, even if something goes wrong.
 - **No more frozen tabs when your chosen name contains your deadname** (for example Marie → Jean-Marie). It used to replace the name over and over.
+- **No more doubled names** like "JackJack" or a repeated email address when names overlap.
 - **Hyphenated names are left alone.** With Marie → Jean, "Jean-Marie" no longer turns into "Jean-Jean".
 - **Page titles that change after load get replaced too**, like Gmail's "Inbox (25) - name@gmail.com" or Outlook tabs.
 - **Names inside dropdowns, account menus and web components** (open shadow DOM) are now replaced.
