@@ -1,4 +1,4 @@
-import { createReplacementPattern } from '@/services/textProcessor'
+import { createReplacementPattern, REPLACEMENT_SELECTOR } from '@/services/textProcessor'
 import { debugLog, errorLog, kebabToCamel } from '@/utils'
 import type { Names, ReplacementsMap, NameEntry, UserSettings } from '@/utils/types'
 
@@ -115,7 +115,8 @@ export function setStyle({
   const sheet = (style as HTMLStyleElement).sheet!
   sheet.insertRule(`
     /* Styling for the Deadname Shield extension. Selection based on attribute to avoid styling conflicts based on class. */
-    mark[deadname] {
+    ${REPLACEMENT_SELECTOR} {
+      all: unset;
       background: ${highlight ? backgroundStyling[theme] : 'none'};
       color: ${highlight ? 'black' : 'inherit'};
     }

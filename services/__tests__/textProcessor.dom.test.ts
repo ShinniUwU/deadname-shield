@@ -54,3 +54,18 @@ describe('stripNameBoundaries', () => {
     expect(stripNameBoundaries(createReplacementPattern('Jean-Marie').source)).toBe('Jean[-]Marie')
   })
 })
+
+describe('replacement element', () => {
+  it('wraps names in an element sites do not style and reverts cleanly (#628)', async () => {
+    document.body.innerHTML = '<p>Hi John</p>'
+    await new TextProcessor().processDocument({
+      root: document.body,
+      replacements: map([['John', 'Jack']]),
+      asyncProcessing: false,
+    })
+    expect(document.querySelector('mark')).toBeNull()
+    expect(document.querySelector('chosen-name[deadname]')?.textContent).toBe('Jack')
+    TextProcessor.revertAllReplacements()
+    expect(document.body.innerHTML).toBe('<p>Hi John</p>')
+  })
+})

@@ -9,6 +9,13 @@ interface TextMatch {
   replacement: string
 }
 
+/**
+ * Wrapper element for replaced names. A custom element instead of <mark>/<span> so
+ * site CSS aimed at those tags can't add spacing or backgrounds (#628).
+ */
+export const REPLACEMENT_TAG = 'chosen-name'
+export const REPLACEMENT_SELECTOR = `${REPLACEMENT_TAG}[deadname]`
+
 const NAME_START = '(?<!\\p{L}|\\p{L}[-\u2010\u2011])'
 const NAME_END = '(?![-\u2010\u2011]?\\p{L})'
 
@@ -357,7 +364,7 @@ export class TextProcessor {
       }
 
       // Create marked replacement (highlight determined by theme, set in style)
-      const markElement = document.createElement('mark')
+      const markElement = document.createElement(REPLACEMENT_TAG)
       markElement.setAttribute('deadname', '')
       markElement.dataset.original = text
       markElement.textContent = caseMatchReplacement(text, replacement)
@@ -383,7 +390,7 @@ export class TextProcessor {
 
   private shouldProcessElement(element: HTMLElement): boolean {
     return !(
-      (element.tagName.toLowerCase() === 'mark' && element.hasAttribute('deadname'))
+      (element.tagName.toLowerCase() === REPLACEMENT_TAG && element.hasAttribute('deadname'))
       || element.tagName.toLowerCase() === 'script'
       || element.tagName.toLowerCase() === 'style'
       || element.tagName.toLowerCase() === 'noscript'
@@ -415,7 +422,7 @@ export class TextProcessor {
       })
     })
 
-    const replacedMarks = document.querySelectorAll('mark[deadname]')
+    const replacedMarks = document.querySelectorAll(REPLACEMENT_SELECTOR)
     replacedMarks.forEach((mark) => {
       const original = (mark as HTMLElement).dataset.original
       if (original) {
