@@ -9,13 +9,22 @@ interface TextMatch {
   replacement: string
 }
 
+const NAME_START = '(?<!\\p{L}|\\p{L}[-\u2010\u2011])'
+const NAME_END = '(?![-\u2010\u2011]?\\p{L})'
+
+/** Strips the word-boundary lookarounds, leaving the bare name pattern */
+export const stripNameBoundaries = (source: string): string =>
+  source.slice(NAME_START.length, source.length - NAME_END.length)
+
 export const createReplacementPattern = (name: string): RegExp => {
   const escaped = name
     .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     .replace(/['']/g, '[\'\']')
     .replace(/[-]/g, '[-]')
   // case insensitive and unicode -- case matching is done in the replaceTextInNode method
-  return new RegExp(`(?<!\\p{L})${escaped}(?!\\p{L})`, 'giu')
+  // A hyphen joined to a letter counts as part of the name, so "Marie" doesn't match
+  // inside "Jean-Marie" (#578). Apostrophes don't, so "Marie's" still matches.
+  return new RegExp(`${NAME_START}${escaped}${NAME_END}`, 'giu')
 }
 
 /*
@@ -260,7 +269,10 @@ export class TextProcessor {
         if (matches.length > 0) {
           const lastInserted = this.replaceTextInNode(textNode, matches)
           // TreeWalker keeps a detached currentNode after replaceChild; sync to inserted subtree.
-          if (lastInserted) walker.currentNode = lastInserted
+          // nextNode() descends into the current node's children without filtering it, so
+          // point at the mark's own text, not the mark, or the walker would process the
+          // replacement again (and loop forever if the chosen name contains the deadname).
+          if (lastInserted) walker.currentNode = lastInserted.lastChild ?? lastInserted
         }
       }
     }

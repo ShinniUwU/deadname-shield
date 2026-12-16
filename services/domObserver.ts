@@ -1,4 +1,4 @@
-import { TextProcessor } from './textProcessor'
+import { TextProcessor, stripNameBoundaries } from './textProcessor'
 
 const scheduleIdle: (cb: () => void) => void
   = typeof requestIdleCallback === 'function'
@@ -78,10 +78,7 @@ export class DOMObserver {
     const quickCheckSources: string[] = []
     for (const pattern of replacements.keys()) {
       // Strip Unicode word boundary lookaround for fast pre-check
-      const core = pattern.source
-        .replace(/^\(\?<!\\p\{L\}\)/, '')
-        .replace(/\(\?!\\p\{L\}\)$/, '')
-      quickCheckSources.push(core)
+      quickCheckSources.push(stripNameBoundaries(pattern.source))
     }
     const quickCheck = quickCheckSources.length > 0
       ? new RegExp(quickCheckSources.join('|'), 'iu')
