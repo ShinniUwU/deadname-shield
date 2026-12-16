@@ -46,6 +46,30 @@ function caseMatchReplacement(original: string, replacement: string): string {
 
 export class TextProcessor {
   private static originalTitle: string | null = null
+  private static lastSetTitle: string | null = null
+
+  /**
+   * Replaces names in document.title. Safe to call whenever the title might have
+   * changed (sites like Gmail and Outlook update it long after load).
+   * @returns true if the title was changed
+   */
+  static processTitle(replacements: ReplacementsMap): boolean {
+    const current = document.title
+    // Skip empty titles and the title we set ourselves, which would otherwise loop
+    // forever when a chosen name contains the deadname.
+    if (!current || current === TextProcessor.lastSetTitle) return false
+
+    let next = current
+    replacements.forEach((replacement, pattern) => {
+      next = next.replace(pattern, match => caseMatchReplacement(match, replacement))
+    })
+    if (next === current) return false
+
+    TextProcessor.originalTitle = current
+    TextProcessor.lastSetTitle = next
+    document.title = next
+    return true
+  }
 
   // https://developer.mozilla.org/en-US/docs/Web/HTML/Element#forms
   private static readonly formElements = new Set([
@@ -182,17 +206,7 @@ export class TextProcessor {
     const startTime = performance.now()
 
     // Process document title synchronously.
-    if (document.title) {
-      TextProcessor.originalTitle = document.title
-      replacements.forEach((replacement, pattern) => {
-        if (pattern.test(document.title)) {
-          document.title = document.title.replace(pattern, match =>
-            caseMatchReplacement(match, replacement),
-          )
-          this.metrics.replacementsMade++
-        }
-      })
-    }
+    if (TextProcessor.processTitle(replacements)) this.metrics.replacementsMade++
 
     await this.processSubtree(root, replacements, asyncProcessing)
 
@@ -381,11 +395,12 @@ export class TextProcessor {
   static revertAllReplacements(): void {
     void debugLog('reverting all replacements')
 
-    // Revert document title
-    if (TextProcessor.originalTitle !== null) {
+    // Revert document title, unless the page has changed it since we replaced it
+    if (TextProcessor.originalTitle !== null && document.title === TextProcessor.lastSetTitle) {
       document.title = TextProcessor.originalTitle
-      TextProcessor.originalTitle = null
     }
+    TextProcessor.originalTitle = null
+    TextProcessor.lastSetTitle = null
 
     TextProcessor.accessibilityAttributes.forEach((attr) => {
       const selector = `[data-deadname-${attr}]`

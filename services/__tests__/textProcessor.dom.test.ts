@@ -2,7 +2,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { TextProcessor, createReplacementPattern } from '../textProcessor'
 
-vi.mock('@/utils', () => ({ debugLog: () => Promise.resolve(), errorLog: () => undefined }))
+vi.mock('@/utils', async importOriginal => ({
+  ...await importOriginal<typeof import('@/utils')>(),
+  debugLog: () => Promise.resolve(),
+}))
 
 const map = (pairs: [string, string][]) =>
   new Map(pairs.map(([dead, chosen]) => [createReplacementPattern(dead), chosen]))

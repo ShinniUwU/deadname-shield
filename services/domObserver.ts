@@ -14,6 +14,7 @@ const OBSERVE_OPTIONS: MutationObserverInit = {
 
 export class DOMObserver {
   private observer: MutationObserver | null = null
+  private titleObserver: MutationObserver | null = null
   private textProcessor: TextProcessor
 
   constructor(textProcessor: TextProcessor) {
@@ -142,12 +143,27 @@ export class DOMObserver {
     })
 
     this.observer.observe(document.body, OBSERVE_OPTIONS)
+
+    // Watch for title changes after load (Gmail, Outlook and other apps update it)
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+    const titleRoot = document.head ?? document.documentElement
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+    if (titleRoot) {
+      this.titleObserver = new MutationObserver(() => {
+        TextProcessor.processTitle(replacements)
+      })
+      this.titleObserver.observe(titleRoot, OBSERVE_OPTIONS)
+    }
   }
 
   disconnect(): void {
     if (this.observer) {
       this.observer.disconnect()
       this.observer = null
+    }
+    if (this.titleObserver) {
+      this.titleObserver.disconnect()
+      this.titleObserver = null
     }
   }
 }
