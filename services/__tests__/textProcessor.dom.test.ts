@@ -69,3 +69,16 @@ describe('replacement element', () => {
     expect(document.body.innerHTML).toBe('<p>Hi John</p>')
   })
 })
+
+describe('overlapping names', () => {
+  it('does not duplicate text when names overlap (#593)', async () => {
+    expect(await run('<p>Signed in as john.smith@example.com</p>', [
+      ['John', 'Jack'],
+      ['john.smith@example.com', 'jack.smith@example.com'],
+    ])).toBe('Signed in as jack.smith@example.com')
+  })
+
+  it('prefers the longer name when two start at the same place', async () => {
+    expect(await run('<p>John Smith</p>', [['John', 'Jack'], ['John Smith', 'Jack Doe']])).toBe('Jack Doe')
+  })
+})

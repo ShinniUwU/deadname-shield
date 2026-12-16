@@ -1,4 +1,4 @@
-import { createReplacementPattern, REPLACEMENT_SELECTOR } from '@/services/textProcessor'
+import { createReplacementPattern, REPLACEMENT_SELECTOR, TextProcessor } from '@/services/textProcessor'
 import { debugLog, errorLog, kebabToCamel } from '@/utils'
 import type { Names, ReplacementsMap, NameEntry, UserSettings } from '@/utils/types'
 
@@ -113,14 +113,17 @@ export function setStyle({
   // Add CSS rules directly to the style element
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const sheet = (style as HTMLStyleElement).sheet!
-  sheet.insertRule(`
+  const rule = `
     /* Styling for the Deadname Shield extension. Selection based on attribute to avoid styling conflicts based on class. */
     ${REPLACEMENT_SELECTOR} {
       all: unset;
       background: ${highlight ? backgroundStyling[theme] : 'none'};
       color: ${highlight ? 'black' : 'inherit'};
     }
-  `)
+  `
+  sheet.insertRule(rule)
+  // Document styles don't reach into shadow roots, so they get the same rule
+  TextProcessor.setShadowStyle(rule)
 }
 
 /**

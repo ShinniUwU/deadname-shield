@@ -53,6 +53,21 @@ function caseMatchReplacement(original: string, replacement: string): string {
 
 export class TextProcessor {
   private static originalTitle: string | null = null
+  // Constructed sheet shared by every shadow root we touch. Adopted sheets aren't
+  // affected by page CSP, and updating it restyles all of them at once.
+  private static shadowSheet: CSSStyleSheet | null = null
+
+  static setShadowStyle(css: string): void {
+    if (typeof CSSStyleSheet === 'undefined') return
+    try {
+      TextProcessor.shadowSheet ??= new CSSStyleSheet()
+      TextProcessor.shadowSheet.replaceSync(css)
+    }
+    catch {
+      // Constructable stylesheets unsupported; shadow names stay unhighlighted
+    }
+  }
+
   private static lastSetTitle: string | null = null
 
   /**
@@ -241,6 +256,10 @@ export class TextProcessor {
   processShadowRoot(shadow: ShadowRoot, replacements: ReplacementsMap): void {
     if (!this.seenShadowRoots.has(shadow)) {
       this.seenShadowRoots.add(shadow)
+      const sheet = TextProcessor.shadowSheet
+      if (sheet && !shadow.adoptedStyleSheets.includes(sheet)) {
+        shadow.adoptedStyleSheets = [...shadow.adoptedStyleSheets, sheet]
+      }
       this.onShadowRoot?.(shadow)
     }
     const walker = this.createTreeWalker(shadow)
@@ -337,9 +356,18 @@ export class TextProcessor {
       }
     }
 
-    // Need to sort matches by index to ensure they are processed in order
-    // since we are looping through multiple replacement patterns
-    return matches.sort((a, b) => a.index - b.index)
+    // Sort by position (longest first on ties), then drop matches that overlap an
+    // earlier one. Overlaps happen when names nest, e.g. "John" inside the email
+    // "john.smith@example.com"; keeping both duplicated the text (#593).
+    matches.sort((a, b) => a.index - b.index || b.text.length - a.text.length)
+    const kept: TextMatch[] = []
+    let end = 0
+    for (const match of matches) {
+      if (match.index < end) continue
+      kept.push(match)
+      end = match.index + match.text.length
+    }
+    return kept
   }
 
   private processElementNode(node: Node, replacements: ReplacementsMap): void {
