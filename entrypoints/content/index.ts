@@ -11,6 +11,7 @@ import {
   waitUntilDOMReady,
   createReplacementsMap,
   setStyle,
+  createSerialQueue,
 } from './utils'
 import { debugLog, errorLog, haveNamesChanged, registerKeyboardShortcut } from '@/utils'
 import { SiteFiltering, type ParsingStatusInput } from '@/services/siteFiltering'
@@ -60,17 +61,15 @@ async function publishParsingStatus(
 
 // Runs are queued so two of them (e.g. initial load and a tab-visibility recheck)
 // never process the same page at the same time, which could replace a name twice.
-let runQueue: Promise<void> = Promise.resolve()
+const enqueueRun = createSerialQueue((error) => {
+  errorLog('processing run failed', error)
+})
 
 function configureAndRunProcessor(args: {
   config: UserSettings
   statusMode?: 'direct' | 'candidate'
 }): Promise<void> {
-  const run = runQueue.then(() => runProcessor(args))
-  runQueue = run.catch((error: unknown) => {
-    errorLog('processing run failed', error)
-  })
-  return runQueue
+  return enqueueRun(() => runProcessor(args))
 }
 
 async function runProcessor({

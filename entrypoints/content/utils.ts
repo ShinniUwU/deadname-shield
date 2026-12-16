@@ -67,6 +67,18 @@ export function unblockContent() {
   document.getElementById(BLOCKER_ID)?.remove()
 }
 
+/**
+ * Returns a function that runs async tasks one at a time, in call order.
+ * A failing task is reported through onError and does not stop later tasks.
+ */
+export function createSerialQueue(onError: (error: unknown) => void) {
+  let tail: Promise<void> = Promise.resolve()
+  return (task: () => Promise<void>): Promise<void> => {
+    tail = tail.then(task).catch(onError)
+    return tail
+  }
+}
+
 export function createReplacementsMap(names: Names): ReplacementsMap {
   const replacements: ReplacementsMap = new Map<RegExp, string>()
   Object.values(names).forEach((nameArray: NameEntry[]) => {
