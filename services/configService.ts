@@ -239,7 +239,7 @@ export async function updateExtensionAppearance({
   }
   else if (!enabled) {
     iconPath = theme === 'non-binary' ? 'icon/nb16-disabled.png' : 'icon/trans16-disabled.png'
-    title = 'Deadname Remover Settings'
+    title = 'Deadname Shield Settings'
   }
   // Parsing is false, meaning this page is blocked
   else if (isParsing === false) {
@@ -248,7 +248,7 @@ export async function updateExtensionAppearance({
   }
   else {
     iconPath = theme === 'non-binary' ? 'icon/nb16.png' : 'icon/trans16.png'
-    title = 'Deadname Remover Settings'
+    title = 'Deadname Shield Settings'
   }
 
   await Promise.all([

@@ -253,7 +253,7 @@
         class="bg-white/90 backdrop-blur rounded-lg shadow-md p-4 border border-gray-200 min-h-[200px]"
     >
       <h1 class="text-xl font-medium text-gray-800 mb-4">
-        Deadname Remover Settings
+        Deadname Shield Settings
       </h1>
 
       {#if parsingStatus}

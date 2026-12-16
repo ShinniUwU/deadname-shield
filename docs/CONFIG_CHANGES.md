@@ -4,7 +4,7 @@ This guide explains how to add new fields to `UserSettings` and how to migrate e
 
 ## Overview
 
-Deadname Remover uses WXT's storage versioning to handle user settings, including migrations to ensure existing users' configs don't break when new fields are added. The following steps explain how to add new fields to `UserSettings` and how to migrate existing users' configs.
+Deadname Shield uses WXT's storage versioning to handle user settings, including migrations to ensure existing users' configs don't break when new fields are added. The following steps explain how to add new fields to `UserSettings` and how to migrate existing users' configs.
 
 The most common operation is adding a new field to `UserSettings`, but migrations should be used for any change to the `UserSettings` shape or need to modify existing fields.
 

@@ -11,13 +11,11 @@ export default defineConfig({
     },
   }),
   manifest: input => ({
-    key: input.browser === 'chrome'
-      ? 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgttEH3/mr2y2ey2XaLPZV0y3qLABXLIt3ro/eaJTex41I3Zvy76RLQbLhgQoEkU/TfkE9OT3rif2Sc1WtndFf3GMmgmzdUwNdS1DfJOjlavNLfvei0+XJQod/s2tSR9crhSyU7IjvW6niZVMnewtol3stf7CZZvz81zaUYz1XtLQWLI2D52FZUWiZEvtF1/pRmUOJBRsLjuWPNdEEPnby5NJ+B9tbKhvQ6SaXfiOT+pmHOcunHdsL1Ys3dlww3oERX7hDCSv1ZuzjzERcbqHEo5cAA916HQ+ugUU1Fi4/k1f9xXRn8TgCvno79/pmRO1WFDtnDW6/p1LdQDAmZnunwIDAQAB'
-      : undefined,
+    name: 'Deadname Shield',
     browser_specific_settings: {
-      // ID is static and can't be changed
+      // ID is static and can't be changed once published
       gecko: {
-        id: 'deadname-remover@willhaycode.com',
+        id: 'deadname-shield@shinniuwu.github.io',
         strict_min_version: '58.0',
       },
     },
@@ -31,12 +29,11 @@ export default defineConfig({
     action: {
       default_icon: 'icon/trans16.png',
       default_popup: 'popup.html',
-      default_title: 'Deadname Remover Settings',
+      default_title: 'Deadname Shield Settings',
     },
-    author: input.browser === 'chrome'
-      ? { email: 'hi@arimgibson.com' }
-      : 'Ari Gibson',
-    homepage_url: 'https://github.com/arimgibson/Deadname-Remover',
+    // Chrome only accepts an email object here, so it is left out there
+    author: input.browser === 'chrome' ? undefined : 'ShinniUwU',
+    homepage_url: 'https://github.com/ShinniUwU/deadname-shield',
     offline_enabled: input.browser === 'chrome' ? true : undefined,
   }),
 })

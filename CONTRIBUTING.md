@@ -1,6 +1,6 @@
-# Contributing to Deadname Remover
+# Contributing to Deadname Shield
 
-Thank you for your interest in contributing to Deadname Remover! This document provides guidelines and instructions for setting up, developing, and contributing to the project.
+Thank you for your interest in contributing to Deadname Shield! This document provides guidelines and instructions for setting up, developing, and contributing to the project.
 
 ## Non-Technical Contributions
 
@@ -111,7 +111,7 @@ Before submitting a pull request, make sure to run `bun run check`, `bun run lin
 
 Pull requests are the method used to contribute code to the project. Contributions from all experience levels are welcome; feel free to ask questions and get help if you would like to contribute and need some direction or assistance. Pull request reviews will always keep in mind varying skill levels and intend to serve as a learning experience and collaborative process.
 
-1. Submit a new issue or tag @arimgibson on an existing issue indicating your intent to contribute. **To ensure your contribution is likely to be accepted, please wait for confirmation before beginning work on a pull request.**
+1. Submit a new issue or tag @ShinniUwU on an existing issue indicating your intent to contribute. **To ensure your contribution is likely to be accepted, please wait for confirmation before beginning work on a pull request.**
 2. Create a new branch for your feature or fix with a descriptive name:
    ```bash
    git checkout -b feature/<branch-name>
@@ -154,8 +154,8 @@ Overall, foster a welcoming and inclusive environment for all contributors and u
 If you have questions or need help with contributing:
 
 - Open a GitHub issue
-- Contact Ari Gibson at [hi@arigibson.com](mailto:hi@arigibson.com)
+- Open an issue at https://github.com/ShinniUwU/deadname-shield/issues
 
 ## License
 
-By contributing to Deadname Remover, you agree that your contributions will be licensed under the MIT License. See [LICENSE](./LICENSE) for details.
+By contributing to Deadname Shield, you agree that your contributions will be licensed under the MIT License. See [LICENSE](./LICENSE) for details.

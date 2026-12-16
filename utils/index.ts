@@ -7,11 +7,11 @@ export async function debugLog(message: string, ...data: unknown[]) {
   const { hideDebugInfo } = await getConfig()
   if (hideDebugInfo) return
 
-  console.debug(`Deadname Remover: ${message}`, ...data)
+  console.debug(`Deadname Shield: ${message}`, ...data)
 }
 
 export function errorLog(message: string, ...data: unknown[]) {
-  console.error(`Deadname Remover: ${message}`, ...data)
+  console.error(`Deadname Shield: ${message}`, ...data)
 }
 
 /**

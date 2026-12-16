@@ -17,7 +17,7 @@ export const faqs = [
   },
   {
     question: 'How do I report bugs or request features?',
-    answer: 'You can submit bugs or feature requests through GitHub Issues or email. Visit <a class="link" href="https://github.com/arimgibson/deadname-remover/issues/new" target="_blank" rel="noreferrer">github.com/arimgibson/deadname-remover/issues</a> to create a new issue, or email <a class="link" href="mailto:hi@arigibson.com">hi@arigibson.com</a> if you prefer not to use GitHub. I\'ll add it in the GitHub Issues board for tracking and email you back the link to follow along.',
+    answer: 'You can submit bugs or feature requests through GitHub Issues. Visit <a class="link" href="https://github.com/ShinniUwU/deadname-shield/issues/new" target="_blank" rel="noreferrer">github.com/ShinniUwU/deadname-shield/issues</a> to create a new issue.',
   },
 ] as const
 

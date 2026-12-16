@@ -221,7 +221,7 @@
       aria-label="Settings form"
     >
       <h1 class="text-3xl font-medium text-gray-800 mb-6 flex items-center justify-between">
-        Deadname Remover Settings
+        Deadname Shield Settings
         <div class="relative">
           <button
           type="button"

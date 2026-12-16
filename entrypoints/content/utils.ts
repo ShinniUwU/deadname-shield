@@ -102,7 +102,7 @@ export function setStyle({
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const sheet = (style as HTMLStyleElement).sheet!
   sheet.insertRule(`
-    /* Styling for the Ari's Deadname Remover extension. Selection based on attribute to avoid styling conflicts based on class. */
+    /* Styling for the Deadname Shield extension. Selection based on attribute to avoid styling conflicts based on class. */
     mark[deadname] {
       background: ${highlight ? backgroundStyling[theme] : 'none'};
       color: ${highlight ? 'black' : 'inherit'};

@@ -33,7 +33,7 @@
     class="bg-white p-8 rounded-lg shadow-xl max-w-2xl overflow-y-auto max-h-[90vh]"
     bind:this={modalContainer}
     tabindex="-1">
-    <h2 id="modal-title" class="text-3xl font-medium mb-4 text-gray-800">Welcome to Deadname Remover v2.0! 🎉</h2>
+    <h2 id="modal-title" class="text-3xl font-medium mb-4 text-gray-800">Welcome to Deadname Shield v2.0! 🎉</h2>
 
     <div class="space-y-4 text-gray-600 mb-6" role="region" aria-label="New features information">
       <p class="text-lg">

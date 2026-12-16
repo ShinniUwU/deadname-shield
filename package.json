@@ -1,12 +1,12 @@
 {
-  "name": "Deadname Remover",
-  "version": "2.3.1",
+  "name": "deadname-shield",
+  "version": "2.4.0",
   "description": "A browser extension that replaces deadnames with chosen names (primarily for transgender and non-binary people).",
   "private": true,
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/arimgibson/Deadname-Remover.git"
+    "url": "git+https://github.com/ShinniUwU/deadname-shield.git"
   },
   "keywords": [
     "trans",
@@ -20,12 +20,12 @@
     "non-binary",
     "gender"
   ],
-  "author": "Ari Gibson",
+  "author": "ShinniUwU (fork of Deadname Remover by Ari Gibson)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/arimgibson/Deadname-Remover/issues"
+    "url": "https://github.com/ShinniUwU/deadname-shield/issues"
   },
-  "homepage": "https://github.com/arimgibson/Deadname-Remover#readme",
+  "homepage": "https://github.com/ShinniUwU/deadname-shield#readme",
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",

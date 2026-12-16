@@ -4,7 +4,7 @@ This guide includes instructions for testing beta versions, including the steps 
 
 ## Overview
 
-One of the more helpful ways the community can support Deadname Remover is by testing beta versions and reporting bugs, performance issues, and other problems that should be addressed before releasing to the rest of the users. Additionally, when the Chrome Web Store is unavailable or blocked, you can keep using the extension by building locally and loading the output folder unpacked.
+One of the more helpful ways the community can support Deadname Shield is by testing beta versions and reporting bugs, performance issues, and other problems that should be addressed before releasing to the rest of the users. Additionally, when the Chrome Web Store is unavailable or blocked, you can keep using the extension by building locally and loading the output folder unpacked.
 
 Note: when you're loading the extension unpacked into your browser without using the Chrome Web Store/Firefox Add-ons, the extension will not automatically receive updates. See [Updating the Extension](#updating-the-extension) for instructions.
 
@@ -26,7 +26,7 @@ Navigate to the directory where you want to download the code and clone the repo
 <summary>If you're using Git (recommended if tech savvy):</summary>
 
 ```bash
-git clone https://github.com/arimgibson/Deadname-Remover.git deadname-remover
+git clone https://github.com/ShinniUwU/deadname-shield.git
 cd deadname-remover
 ```
 
@@ -45,10 +45,10 @@ Otherwise, continue to the next step.
 You'll download the latest copy of the code using your browser, then unzip the archive to a directory on your computer and open a terminal in that directory.
 
 If you want the latest stable, publicly released version of the extension, download the `main` branch:
-https://github.com/arimgibson/Deadname-Remover/archive/refs/heads/main.zip
+https://github.com/ShinniUwU/deadname-shield/archive/refs/heads/main.zip
 
 If you're trying to test the beta version of the extension, download the `beta` branch:
-https://github.com/arimgibson/Deadname-Remover/archive/refs/heads/beta.zip
+https://github.com/ShinniUwU/deadname-shield/archive/refs/heads/beta.zip
 
 Whenever you want to update the extension to the latest version (or latest beta version), you'll need to repeat these steps.
 </details>
@@ -117,7 +117,7 @@ Temporary install (good for local testing; removed when Firefox closes unless yo
 ## After Installing
 
 - Use the extension as normal, such as setting your settings in the options page, opening the popup, and ensuring name replacements occur on websites you use.
-- If something breaks or feels wrong, open an issue on the [GitHub issue tracker](https://github.com/arimgibson/Deadname-Remover/issues) with the browser and version along with steps to reproduce the issue.
+- If something breaks or feels wrong, open an issue on the [GitHub issue tracker](https://github.com/ShinniUwU/deadname-shield/issues) with the browser and version along with steps to reproduce the issue.
 
 ## Updating the Extension
 

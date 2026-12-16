@@ -1,6 +1,8 @@
-# Deadname Remover 🏳️‍⚧️
+# Deadname Shield 🏳️‍⚧️
 
-Deadname Remover is a browser extension that replaces deadnames with chosen names (primarily for transgender and non-binary people). By installing it, you can avoid the discomfort of seeing your or a friend/family member's deadname while browsing the web.
+Deadname Shield is a browser extension that replaces deadnames with chosen names (primarily for transgender and non-binary people). By installing it, you can avoid the discomfort of seeing your or a friend/family member's deadname while browsing the web.
+
+Deadname Shield is a maintained fork of [Deadname Remover](https://github.com/arimgibson/Deadname-Remover) by Ari Gibson, focused on fixing long-standing bugs (like pages sometimes staying blank) and shipping fixes faster. All credit for the original extension goes to Ari, WillHayCode and the Deadname Remover contributors.
 
 - **Replaces deadnames**: Add infinite deadname and chosen name pairs to process and replace on most (if not all) websites
 - **Privacy-first**: All data processing locally on device. No data collection or browsing history stored. Settings remain local by default, with optional browser sync. See [Privacy Policy](./PRIVACY_POLICY.md) for more details
@@ -13,23 +15,20 @@ Deadname Remover is a browser extension that replaces deadnames with chosen name
 
 ## Installation & Usage
 
-Deadname Remover currently supports Chromium-based browsers, including Chrome, Edge, Brave, Arc, Opera, etc. and Firefox. Safari support hasn't been viable in the past, but will be explored in the future.
+Deadname Shield supports Chromium-based browsers (Chrome, Edge, Brave, Arc, Opera, Helium, etc.) and Firefox. It is not on the Chrome Web Store or Firefox Add-ons yet, so for now you install it from a release.
 
-### Chrome Web Store (for any Chromium-based browser, including Chrome, Brave, Arc, Opera, etc.)
+### Chromium-based browsers
 
-1. Visit the [Chrome Web Store page](https://chromewebstore.google.com/detail/deadname-remover/cceilgmnkeijahkehfcgfalepihfbcag)
-2. Click "Add to Chrome"
-3. Click "Add extension" when prompted
-4. The extension icon will appear in your browser toolbar with a transgender flag icon
-5. Click the icon to open the extension settings, then click "Open Full Settings" to add name pairs
+1. Download the latest `*-chrome.zip` from the [Releases page](https://github.com/ShinniUwU/deadname-shield/releases) and unzip it
+2. Open `chrome://extensions` and turn on "Developer mode"
+3. Click "Load unpacked" and pick the unzipped folder
+4. Click the extension icon, then "Open Full Settings" to add name pairs
 
-### Firefox Add-ons
+If you also have Deadname Remover installed, disable it so both don't run on the same pages.
 
-1. Visit the [Firefox Add-ons page](https://addons.mozilla.org/en-US/firefox/addon/deadname-remover/)
-2. Click "Add to Firefox"
-3. Click "Add" when prompted
-4. The extension icon will appear in your browser toolbar with a transgender flag icon
-5. Click the icon to open the extension settings, then click "Open Full Settings" to add name pairs
+### Firefox
+
+See [docs/TESTING_BETA_VERSIONS_SIDELOADING.md](./docs/TESTING_BETA_VERSIONS_SIDELOADING.md) for loading it as a temporary add-on until it's listed on Firefox Add-ons.
 
 ## Development & Contributing
 
@@ -37,7 +36,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for information on how to contribute to
 
 ## License
 
-Deadname Remover is MIT licensed. See [LICENSE](./LICENSE) for more details.
+Deadname Shield is MIT licensed, same as the original. See [LICENSE](./LICENSE) for more details.
 
 ## Privacy Policy
 
@@ -45,40 +44,27 @@ See [PRIVACY_POLICY.md](./PRIVACY_POLICY.md) for more details.
 
 ## Contributors
 
-Thanks to all the contributors who have helped make Deadname Remover possible!
+Thanks to everyone who contributed to Deadname Remover, which this fork is built on!
 
 <a href="https://github.com/arimgibson/deadname-remover/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=arimgibson/deadname-remover" />
 </a>
 
-## Support the Project (Submit Bugs, Suggest Features)
+## Bugs & Feature Requests
 
-If you find Deadname Remover helpful, you can support its development by:
-- ⭐ Starring the repository on GitHub
-- 🐛 Reporting bugs or suggesting features through [GitHub Issues](https://github.com/arimgibson/deadname-remover/issues) (please search for existing issues before submitting a new one)
-- 💻 Contributing code or documentation improvements (see [CONTRIBUTING.md](./CONTRIBUTING.md))
-- 📢 Spreading the word about the extension
-
-If you'd like to submit a bug or request a feature but don't want to sign up for GitHub, you can email me at [hi@arigibson.com](mailto:hi@arigibson.com). I'll add it in the GitHub Issues board for tracking and email you back the link to follow along.
-
-## Roadmap
-
-See an updated project roadmap on this project's [GitHub Projects](https://github.com/arimgibson/Deadname-Remover/projects). At a high level, these are features that are planned for the extension:
-1. Publishing to the Edge Add-ons store
-2. Custom regex patterns for advanced name replacement (including titles, suffixes, salutations, etc.)
-
-## Contact
-
-For questions, comments, suggestions, or to get Deadname Remover approved for your school or organization (including DPAs), please contact Ari Gibson at [hi@arigibson.com](mailto:hi@arigibson.com).
+- 🐛 Report bugs or suggest features through [GitHub Issues](https://github.com/ShinniUwU/deadname-shield/issues) (please search for existing issues first)
+- 💻 Contribute code or documentation improvements (see [CONTRIBUTING.md](./CONTRIBUTING.md))
+- ⭐ Star the repository so other people can find it
 
 ## Acknowledgements
 
+- [@arimgibson](https://github.com/arimgibson) for Deadname Remover v2, which this fork is based on
 - [@WillHayCode](https://github.com/willhaycode) for the original idea and implementation of Deadname Remover
 - [@Gusted](https://github.com/gusted) for a ton of meaningful contributions on top of the original implementation including performance improvements, code cleanup, and more
 
-### Some Shoutouts for Underappreciated Tools Used by Deadname Remover
+### Some Shoutouts for Underappreciated Tools Used by Deadname Shield
 
-- [@aklinker1](https://github.com/aklinker1) and WXT's community for the [WXT framework](https://github.com/WXT-Community/WXT) that Deadname Remover is built with
+- [@aklinker1](https://github.com/aklinker1) and WXT's community for the [WXT framework](https://github.com/WXT-Community/WXT) that Deadname Shield is built with
 - [@fabian-hiller](https://github.com/fabian-hiller) for [Valibot](https://github.com/fabian-hiller/valibot), a powerful, extensible, and extremely lightweight data validation library
 - [@zyyv](https://github.com/zyyv) for [Onu UI](https://github.com/onu-ui/onu-ui), a simple UI library built on top of UnoCSS
 - [@AsyncBanana](https://github.com/AsyncBanana) for [microdiff](https://github.com/AsyncBanana/microdiff), a tiny and fast diffing library
